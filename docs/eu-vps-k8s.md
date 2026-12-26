@@ -117,7 +117,7 @@ tested against a throwaway local sshd container.
   Funding rule in trade.py: shorts need Lighter funding > 0; longs refused > 0.03%/8h.
 - First cluster trade: HYPE long 0.68 @ 88.1648, SL 84.4, TP 97 (Job trade-live-long-hype-1007-191314); X entry
   2108017929979560195 (monitor, OAuth1 from server) + reply 2108018184263733736 (Mac xurl).
-- Deploy config in private repo **github.com/chkm8-agent/chkm8-trading** (`~/chkm8/deploy`, git push via
+- Deploy config in private repo **github.com/r3lik/chkm8-trading** (`~/chkm8/deploy`, git push via
   `~/chkm8/infra/git-credential-chkm8`, which reads the push token through Python keyring; `security` CLI blocks on an ACL prompt).
 - `~/.kube/config` symlinks to `chkm8-eu.yaml`. Hermes `approvals.timeout` 900; operator later set approvals off.
 
