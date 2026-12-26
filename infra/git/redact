@@ -19,9 +19,17 @@ import sys
 MAP = os.environ.get("CHKM8_REDACT_MAP", os.path.expanduser("~/.config/chkm8-git/redactions.json"))
 
 
+# Optional per-repo extras (e.g. household-budget redacts code words that would be noise in other repos):
+# CHKM8_REDACT_EXTRA=path[:path...], same {"map": [[value, name], ...]} shape, set in that repo's filter config.
+EXTRA = [p for p in os.environ.get("CHKM8_REDACT_EXTRA", "").split(":") if p]
+
+
 def load():
     with open(MAP, encoding="utf-8") as f:
         pairs = json.load(f)["map"]
+    for p in EXTRA:
+        with open(os.path.expanduser(p), encoding="utf-8") as f:
+            pairs += json.load(f)["map"]
     # longest value first so e.g. the full wallet address wins over its 0x prefix
     pairs = sorted(pairs, key=lambda p: -len(p[0]))
     return [(v.encode(), f"<redacted:{n}>".encode()) for v, n in pairs]
